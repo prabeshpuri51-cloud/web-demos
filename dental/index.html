@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+<meta name="color-scheme" content="light">
 <title>MIRA Dental Care - placeholder clinic demo</title>
 <meta name="description" content="Placeholder dental clinic website demo. No real clinic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,15 +18,15 @@
   --sans:"Figtree","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-text-size-adjust:100%}
 body.np{font-size:17.5px;line-height:1.75}
 img,svg{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:20px}
 section{padding-block:72px}
-h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+h1,h2,h3{overflow-wrap:break-word;min-width:0;margin:0;font-weight:400;text-wrap:balance}
 h1,h2{font-family:var(--serif);letter-spacing:-.01em;line-height:1.05}
 body.np h1,body.np h2{font-family:"Noto Sans Devanagari",var(--sans);font-weight:600;letter-spacing:0;line-height:1.3}
 h1{font-size:clamp(2.6rem,7vw,4.6rem)}
@@ -35,7 +36,7 @@ p{margin:0}
 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
 body.np .eyebrow{letter-spacing:.02em}
 .lead{color:var(--muted);font-size:1.12rem;max-width:56ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 1rem var(--sans);text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 1rem var(--sans);text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
 .btn:hover{background:var(--blue-d);border-color:var(--blue-d)}
 .btn.ghost{background:transparent;color:var(--blue)}
 .btn.ghost:hover{background:var(--sky)}
@@ -55,7 +56,7 @@ body.np .eyebrow{letter-spacing:.02em}
 
 /* hero */
 .hero{padding-block:48px 64px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
 .hero h1{margin:14px 0 18px}
 .hero h1 em{font-style:italic;color:var(--blue)}
 body.np .hero h1 em{font-style:normal}
@@ -67,7 +68,7 @@ body.np .hero h1 em{font-style:normal}
 
 /* stats */
 .stats{padding-block:0 8px}
-.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .stats li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
 .stats .num{font:400 2.7rem/1 var(--serif);color:var(--blue);font-variant-numeric:tabular-nums}
 body.np .stats .num{font-family:var(--sans);font-weight:600;font-size:2.3rem}
@@ -75,7 +76,7 @@ body.np .stats .num{font-family:var(--sans);font-weight:600;font-size:2.3rem}
 
 /* services */
 .head{display:flex;flex-direction:column;gap:12px;margin-bottom:34px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-3px);border-color:var(--blue)}
 .ico{width:52px;height:52px;border-radius:16px 16px 26px 16px;display:grid;place-items:center}
@@ -87,7 +88,7 @@ body.np .stats .num{font-family:var(--sans);font-weight:600;font-size:2.3rem}
 .note{margin-top:18px;color:var(--muted);font-size:.88rem}
 
 /* before after */
-.ba .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.ba .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
 .ba-box{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--surface);aspect-ratio:4/3;--p:50%}
 .ba-box svg{position:absolute;inset:0;width:100%;height:100%}
 .ba-after{clip-path:inset(0 0 0 var(--p))}
@@ -99,7 +100,7 @@ body.np .stats .num{font-family:var(--sans);font-weight:600;font-size:2.3rem}
 .ba-box:focus-within{outline:3px solid var(--coral);outline-offset:3px}
 
 /* doctor */
-.doc .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.doc .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
 .doc-art{border-radius:28px;background:var(--sky);aspect-ratio:1/1;max-width:420px;width:100%}
 .creds{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .creds span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem}
@@ -108,7 +109,7 @@ body.np .stats .num{font-family:var(--sans);font-weight:600;font-size:2.3rem}
 .rev{background:var(--navy);color:#eaf2f8}
 .rev h2,.rev .eyebrow{color:#fff}
 .rev .eyebrow{color:var(--sun)}
-.rev .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .q{background:#153c60;border-radius:var(--radius);padding:24px 22px;display:flex;flex-direction:column;gap:14px}
 .stars{color:var(--sun);letter-spacing:3px;font-size:1.05rem}
 .q p{font-size:1.02rem}
@@ -116,24 +117,24 @@ body.np .stats .num{font-family:var(--sans);font-weight:600;font-size:2.3rem}
 .rev .note{color:#a9c3d8}
 
 /* steps */
-.steps ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
 .steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;counter-increment:s}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;margin-bottom:14px}
 .steps li p{color:var(--muted);margin-top:6px;font-size:.96rem}
 
 /* book */
-.book .box{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.book .box{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
 form{display:grid;gap:14px}
 label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
 input[type=text],input[type=tel],select{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 1rem var(--sans)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .msg{display:none;background:var(--bg);border:2px dashed var(--blue);border-radius:14px;padding:16px;font-size:.95rem;gap:12px}
 .msg.on{display:grid}
 .msg pre{margin:0;white-space:pre-wrap;font:500 .95rem/1.5 var(--sans)}
 .fine{color:var(--muted);font-size:.86rem}
 
 /* visit */
-.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:stretch}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:stretch}
 .hours{width:100%;border-collapse:collapse;font-size:1rem}
 .hours td{padding:12px 0;border-bottom:1px solid var(--line)}
 .hours td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -163,8 +164,8 @@ footer b{color:#fff}
 .bar{display:none}
 
 @media (max-width:980px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .stats ul{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
   section{padding-block:52px}
@@ -172,20 +173,25 @@ footer b{color:#fff}
   .top .wrap{gap:10px}
   .top .actions{margin-left:auto}
   .brand small{display:none}
-  .hero .wrap,.ba .wrap,.doc .wrap,.book .box,.visit .wrap{grid-template-columns:1fr}
+  .hero .wrap,.ba .wrap,.doc .wrap,.book .box,.visit .wrap{grid-template-columns:minmax(0,1fr)}
   .hero{padding-top:28px}
   .art{order:-1}
-  .rev .grid3,.steps ol{grid-template-columns:1fr}
+  .rev .grid3,.steps ol{grid-template-columns:minmax(0,1fr)}
   .book .box{padding:22px}
-  .bar{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
   .bar a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem;border:2px solid var(--blue);color:var(--blue)}
   .bar a.p{background:var(--blue);color:#fff}
 }
 @media (max-width:460px){
-  .grid{grid-template-columns:1fr}
-  .two{grid-template-columns:1fr}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr)}
   .top .btn.desk{display:none}
 }
+/* sample notice + review slot (22 Dec) */
+.toast{display:none;position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:460px;margin:0 auto;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.toast.on,.toast:target{display:block}.toast p{margin:0 0 6px}.toast a{display:inline-block;font-weight:700;padding:10px 0;min-width:44px}
+@media (min-width:760px){.toast{bottom:20px}}
+.slot{border:2px dashed rgba(255,255,255,.55);border-radius:16px;padding:22px;margin-top:18px;max-width:46em}
 </style>
 </head>
 <body>
@@ -224,15 +230,13 @@ footer b{color:#fff}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow" data-i="hero_eye">Family dentistry in Kathmandu</span>
       <h1 data-i="hero_h">Dentistry, <em>made gentle.</em></h1>
       <p class="lead" data-i="hero_p">Check-ups, fillings, braces and more for the whole family. Plain explanations, clear prices and short waits.</p>
       <div class="cta">
         <a class="btn" href="#book" data-i="book">Book a visit</a>
-        <a class="btn ghost" href="tel:+97798XXXXXXXX" data-i="call">Call the clinic</a>
+        <a class="btn ghost" href="#sample-note" data-sample="call" data-i="call">Call the clinic</a>
       </div>
       <div class="chips">
-        <span class="chip"><b>4.9</b> <span data-i="chip_rating">Google rating (sample)</span></span>
         <span class="chip" data-i="chip_open">Open Sunday to Saturday</span>
         <span class="chip" data-i="chip_kids">Kids welcome</span>
       </div>
@@ -254,22 +258,9 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="stats" aria-label="Clinic facts">
-  <div class="wrap">
-    <ul>
-      <li><div class="num" data-count="12" data-suffix="">12</div><div class="lab" data-i="st1">years caring for patients</div></li>
-      <li><div class="num" data-count="8000" data-suffix="+">8,000+</div><div class="lab" data-i="st2">patients treated</div></li>
-      <li><div class="num" data-count="3" data-suffix="">3</div><div class="lab" data-i="st3">dentists on the team</div></li>
-      <li><div class="num" style="font-size:2.1rem" data-i="st4n">Same day</div><div class="lab" data-i="st4">emergency appointments</div></li>
-    </ul>
-    <p class="note" data-i="stnote">Sample figures for this demo.</p>
-  </div>
-</section>
-
 <section id="services">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow" data-i="nav_services">Services</span>
       <h2 data-i="sv_h">Everything your family needs, in one clinic</h2>
       <p class="lead" data-i="sv_p">Each visit starts with a short talk about what you need and what it costs, before any treatment.</p>
     </div>
@@ -290,7 +281,6 @@ footer b{color:#fff}
 <section class="ba" aria-labelledby="ba-h">
   <div class="wrap">
     <div>
-      <span class="eyebrow" data-i="ba_eye">Results</span>
       <h2 id="ba-h" data-i="ba_h">See the difference</h2>
       <p class="lead" data-i="ba_p" style="margin-top:14px">Drag the handle to compare before and after. On a real site, this shows the clinic's own patient cases, with permission.</p>
     </div>
@@ -334,10 +324,9 @@ footer b{color:#fff}
       <path d="M170 292l30 40 30-40" fill="none" stroke="#1b5fa8" stroke-width="10" stroke-linejoin="round"/>
     </svg>
     <div>
-      <span class="eyebrow" data-i="nav_doctor">Doctor</span>
       <h2 data-i="dr_h" style="margin:12px 0 16px">Meet your dentist</h2>
       <p class="lead" data-i="dr_p">Dr. A. Sharma (placeholder) leads the clinic. Every treatment starts with listening, then a plain explanation of the options and the cost.</p>
-      <div class="creds"><span>BDS</span><span>MDS (sample)</span><span data-i="cr1">12 years' experience</span><span data-i="cr2">Speaks Nepali and English</span></div>
+      <div class="creds"><span>BDS</span><span>MDS (sample)</span><span data-i="cr1">Gentle with nervous patients</span><span data-i="cr2">Speaks Nepali and English</span></div>
       <p class="note" data-i="drnote">Placeholder person. The real doctor's photo, credentials and registration number go here.</p>
     </div>
   </div>
@@ -346,26 +335,9 @@ footer b{color:#fff}
 <section class="rev" id="reviews">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow" data-i="nav_reviews">Reviews</span>
       <h2 data-i="rv_h">What patients say</h2>
     </div>
-    <div class="grid3">
-      <figure class="q" style="margin:0"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p data-i="q1">The clinic felt calm, and the dentist explained every step before starting.</p><small data-i="qs">Sample review</small></figure>
-      <figure class="q" style="margin:0"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p data-i="q2">My son was scared of dentists. He asked when we can come back.</p><small data-i="qs">Sample review</small></figure>
-      <figure class="q" style="margin:0"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p data-i="q3">The price was told to me first, and the final bill was the same.</p><small data-i="qs">Sample review</small></figure>
-    </div>
-    <p class="note" style="margin-top:18px" data-i="rvnote">Sample text for the layout. A real site shows the clinic's own Google reviews.</p>
-  </div>
-</section>
-
-<section class="steps">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow" data-i="stp_eye">Your visit</span><h2 data-i="stp_h">Simple from start to finish</h2></div>
-    <ol>
-      <li><h3 data-i="t1">Book in a minute</h3><p data-i="t1p">Send a message on WhatsApp or call. Pick a day that suits you.</p></li>
-      <li><h3 data-i="t2">Check-up and talk</h3><p data-i="t2p">We look, take an X-ray if needed, and explain what we see in plain words.</p></li>
-      <li><h3 data-i="t3">Your plan and price</h3><p data-i="t3p">You get the options and the cost first. Treatment starts only when you agree.</p></li>
-    </ol>
+    <p class="slot" data-i="rvslot">Real reviews go here: the clinic's own Google rating and three short reviews, with the patients' OK. This sample page shows none, so nothing here is made up.</p>
   </div>
 </section>
 
@@ -373,10 +345,9 @@ footer b{color:#fff}
   <div class="wrap">
     <div class="box">
       <div>
-        <span class="eyebrow" data-i="book">Book a visit</span>
         <h2 data-i="bk_h" style="margin:12px 0 14px">Tell us when you can come</h2>
         <p class="lead" data-i="bk_p">Fill in the form and we prepare a WhatsApp message for you to send. No account needed.</p>
-        <p class="fine" style="margin-top:14px" data-i="bk_fine">Demo: the button uses a placeholder number. A real site opens the clinic's WhatsApp.</p>
+        <p class="fine" style="margin-top:14px" data-i="bk_fine">Sample page: the button is switched off and sends nothing. A real site opens the clinic's WhatsApp.</p>
       </div>
       <div>
         <form id="form" novalidate>
@@ -394,7 +365,7 @@ footer b{color:#fff}
         </form>
         <div class="msg" id="msg" aria-live="polite">
           <pre id="msg-text"></pre>
-          <a class="btn" id="wa" href="#" target="_blank" rel="noopener" data-i="f_wa">Open WhatsApp</a>
+          <a class="btn" id="wa" href="#sample-note" data-sample="wa" data-i="f_wa">Open WhatsApp</a>
         </div>
       </div>
     </div>
@@ -404,7 +375,6 @@ footer b{color:#fff}
 <section class="visit" id="visit">
   <div class="wrap">
     <div>
-      <span class="eyebrow" data-i="nav_visit">Visit</span>
       <h2 data-i="v_h" style="margin:12px 0 16px">Find the clinic</h2>
       <p class="lead" data-i="v_p" style="margin-bottom:18px">Gokarneshwor, Kathmandu. Near the main chowk, with parking for two-wheelers. (Sample address)</p>
       <table class="hours">
@@ -418,15 +388,6 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow" data-i="faq_eye">Questions</span><h2 data-i="faq_h">Before you come</h2></div>
-    <details><summary data-i="fq1">Will it hurt?</summary><p data-i="fa1">We numb the area first and go slowly. Tell us to stop at any time and we will.</p></details>
-    <details><summary data-i="fq2">How much will it cost?</summary><p data-i="fa2">You get the price before treatment starts. The prices above are a guide, and we confirm after the check-up.</p></details>
-    <details><summary data-i="fq3">Do you treat children?</summary><p data-i="fa3">Yes. We start with a short, friendly first visit so children get used to the chair.</p></details>
-    <details><summary data-i="fq4">What if I have a toothache today?</summary><p data-i="fa4">Call us. We keep space for same-day emergencies.</p></details>
-  </div>
-</section>
 </main>
 
 <footer>
@@ -436,9 +397,11 @@ footer b{color:#fff}
   </div>
 </footer>
 
+<div id="sample-note" class="toast" role="status"><p data-i="smp">Sample page: Call and WhatsApp are switched off here, so nothing is sent. On a real site they reach the clinic's own number.</p><a href="#top" id="sample-close" data-i="smpc">Close</a></div>
+
 <nav class="bar" aria-label="Quick actions">
-  <a href="tel:+97798XXXXXXXX" data-i="call2">Call</a>
-  <a href="https://wa.me/97798XXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="#sample-note" data-sample="call" data-i="call2">Call</a>
+  <a href="#sample-note" data-sample="wa">WhatsApp</a>
   <a class="p" href="#book" data-i="book2">Book a visit</a>
 </nav>
 
@@ -450,7 +413,7 @@ footer b{color:#fff}
     hero_eye:"काठमाडौंमा पारिवारिक दन्त उपचार", hero_h:"दाँतको उपचार, <em>कोमल हातले।</em>",
     hero_p:"पूरै परिवारका लागि जाँच, फिलिङ, ब्रेसेस र अरू उपचार। बुझ्न सजिलो कुरा, स्पष्ट मूल्य र कम पर्खाइ।",
     chip_rating:"गुगल रेटिङ (नमुना)", chip_open:"आइतबारदेखि शनिबारसम्म खुला", chip_kids:"बालबालिकालाई स्वागत छ",
-    st1:"वर्षको अनुभव", st2:"उपचार गरिएका बिरामी", st3:"जना दन्त चिकित्सक", st4n:"त्यही दिन", st4:"आपतकालीन उपचार", stnote:"यो डेमोका लागि नमुना आँकडा हो।",
+    st1n:"मूल्य", st1:"उपचार अघि नै बताइन्छ", st2n:"नेपाली", st2:"र अंग्रेजी बोलिन्छ", st3n:"बच्चा", st3:"लाई स्वागत छ: शान्त पहिलो भेट", st4n:"त्यही दिन", st4:"आपतकालीन उपचार", stnote:"यो डेमोका लागि नमुना जानकारी हो।",
     sv_h:"तपाईंको परिवारलाई चाहिने सबै एउटै क्लिनिकमा", sv_p:"हरेक भेटमा उपचार सुरु गर्नु अघि के चाहिन्छ र कति खर्च लाग्छ भन्ने छोटो कुराकानी हुन्छ।",
     s1:"जाँच र सफाइ", s1p:"पूरा जाँच, स्केलिङ र पालिस, गिजा र दाँत स्वस्थ राख्न।", from:"सुरु",
     s2:"फिलिङ", s2p:"प्राकृतिक देखिने र टिकाउ, दाँतकै रङको फिलिङ।",
@@ -462,9 +425,9 @@ footer b{color:#fff}
     s8:"आपतकालीन उपचार", s8p:"दाँत दुख्दा, भाँचिँदा वा सुन्निँदा फोन गर्नुहोस्, हामी समय मिलाउँछौं।", s8pr:"त्यही दिन भेट",
     pnote:"यो लेआउटका लागि नमुना मूल्य हो। वास्तविक क्लिनिकले आफ्नै मूल्य तोक्छ।",
     ba_eye:"नतिजा", ba_h:"फरक आफैं हेर्नुहोस्", ba_p:"अघि र पछिको फरक हेर्न ह्यान्डल तान्नुहोस्। वास्तविक साइटमा क्लिनिकका आफ्नै बिरामीका तस्बिर (अनुमतिसहित) हुन्छन्।", before:"अघि", after:"पछि",
-    dr_h:"आफ्नो दन्त चिकित्सकसँग भेट्नुहोस्", dr_p:"डा. ए. शर्मा (नमुना) क्लिनिकको नेतृत्व गर्नुहुन्छ। हरेक उपचार सुन्नबाट सुरु हुन्छ, अनि विकल्प र खर्च सजिलो भाषामा बुझाइन्छ।", cr1:"१२ वर्षको अनुभव", cr2:"नेपाली र अंग्रेजी बोल्नुहुन्छ",
+    dr_h:"आफ्नो दन्त चिकित्सकसँग भेट्नुहोस्", dr_p:"डा. ए. शर्मा (नमुना) क्लिनिकको नेतृत्व गर्नुहुन्छ। हरेक उपचार सुन्नबाट सुरु हुन्छ, अनि विकल्प र खर्च सजिलो भाषामा बुझाइन्छ।", cr1:"डराउने बिरामीसँग कोमल", cr2:"नेपाली र अंग्रेजी बोल्नुहुन्छ",
     drnote:"नमुना व्यक्ति। वास्तविक चिकित्सकको फोटो, योग्यता र दर्ता नम्बर यहाँ आउँछ।",
-    rv_h:"बिरामीहरू के भन्छन्", q1:"क्लिनिक शान्त लाग्यो, र सुरु गर्नु अघि डाक्टरले हरेक चरण बुझाउनुभयो।", q2:"मेरो छोरा दन्त चिकित्सकसँग डराउँथ्यो। अहिले फेरि कहिले जाने भनेर सोध्छ।", q3:"मूल्य पहिले नै भनियो, र अन्तिम बिल त्यति नै आयो।", qs:"नमुना रिभ्यु",
+    rv_h:"बिरामीहरू के भन्छन्", rvslot:"यहाँ क्लिनिकको आफ्नै Google रेटिङ र तीनवटा छोटा रिभ्यु राखिन्छ, बिरामीको सहमतिमा। यो नमुना पेजमा कुनै रिभ्यु छैन, त्यसैले केही पनि बनाइएको छैन।", smp:"नमुना पेज: यहाँ फोन र WhatsApp बटन बन्द छन्, केही पनि पठाइँदैन। वास्तविक साइटमा यिनले क्लिनिकको आफ्नै नम्बरमा जोड्छन्।", smpc:"बन्द गर्नुहोस्", q1:"क्लिनिक शान्त लाग्यो, र सुरु गर्नु अघि डाक्टरले हरेक चरण बुझाउनुभयो।", q2:"मेरो छोरा दन्त चिकित्सकसँग डराउँथ्यो। अहिले फेरि कहिले जाने भनेर सोध्छ।", q3:"मूल्य पहिले नै भनियो, र अन्तिम बिल त्यति नै आयो।", qs:"नमुना रिभ्यु",
     rvnote:"लेआउटका लागि नमुना पाठ। वास्तविक साइटमा क्लिनिककै गुगल रिभ्यु देखिन्छन्।",
     stp_eye:"तपाईंको भेट", stp_h:"सुरुदेखि अन्त्यसम्म सजिलो", t1:"एक मिनेटमा बुक गर्नुहोस्", t1p:"WhatsApp मा सन्देश पठाउनुहोस् वा फोन गर्नुहोस्। सुहाउने दिन छान्नुहोस्।", t2:"जाँच र कुराकानी", t2p:"हामी हेर्छौं, चाहिए एक्स-रे गर्छौं, र देखेको कुरा सजिलो भाषामा बुझाउँछौं।", t3:"तपाईंको योजना र मूल्य", t3p:"पहिले विकल्प र खर्च बताइन्छ। तपाईं सहमत भएपछि मात्र उपचार सुरु हुन्छ।",
     bk_h:"कहिले आउन मिल्छ भन्नुहोस्", bk_p:"फारम भर्नुहोस्, हामी तपाईंलाई पठाउन WhatsApp सन्देश तयार गरिदिन्छौं। खाता चाहिँदैन।", bk_fine:"डेमो: बटनले नमुना नम्बर प्रयोग गर्छ। वास्तविक साइटले क्लिनिकको WhatsApp खोल्छ।",
@@ -523,8 +486,16 @@ footer b{color:#fff}
     var m=(cur==="np"?"नमस्ते, म मिरा डेन्टल केयरमा भेट समय बुक गर्न चाहन्छु.\n":"Hello, I would like to book a visit at MIRA Dental Care.\n")+
       (cur==="np"?"नाम: ":"Name: ")+name+"\n"+(cur==="np"?"फोन: ":"Phone: ")+ph+"\n"+
       (cur==="np"?"आवश्यकता: ":"Need: ")+opt("f-svc")+"\n"+(cur==="np"?"मन पर्ने समय: ":"Preferred time: ")+opt("f-day")+", "+opt("f-time");
-    txt.textContent=m; wa.href="https://wa.me/97798XXXXXXXX?text="+encodeURIComponent(m); out.classList.add("on");
+    txt.textContent=m; out.classList.add("on");
     out.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
+  });
+
+  /* sample page: contact buttons never dial or open WhatsApp */
+  var toast=document.getElementById("sample-note");
+  document.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest("[data-sample]"):null;
+    if(a){ e.preventDefault(); toast.classList.add("on") }
+    else if(e.target.id==="sample-close"){ e.preventDefault(); toast.classList.remove("on") }
   });
 })();
 </script>
