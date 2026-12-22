@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+<meta name="color-scheme" content="light">
 <title>Forge Fitness — Demo</title>
 <meta name="description" content="Placeholder demo of a gym website for Kathmandu. No real gym, prices or results.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +31,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,11,16,.78);backdrop-f
 .logo svg{width:24px;height:24px}
 nav{display:flex;gap:26px;margin-left:auto}
 nav a{text-decoration:none;font-weight:600;font-size:15px;color:#d8d6e6;position:relative}
-nav a:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--lime);transition:width .25s}
-nav a:hover:after{width:100%}
+nav a:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--lime);transition:transform .25s}
+nav a:hover:after{transform:scaleX(1)}
 .tools{display:flex;gap:8px;align-items:center}
 .lang{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
 .lang button,.pause{background:none;border:0;color:#fff;font:700 13px Manrope,'Noto Sans Devanagari';padding:0 12px;min-height:38px;min-width:44px;border-radius:999px;cursor:pointer}
@@ -39,7 +40,7 @@ nav a:hover:after{width:100%}
 .pause{background:rgba(255,255,255,.08)}
 .bar .btn{min-height:42px;padding:0 20px;font-size:14px}
 /* hero */
-.hero{position:relative;overflow:hidden;padding:64px 0 130px;min-height:calc(100vh - 68px);display:flex;align-items:center;isolation:isolate;background:var(--bg)}
+.hero{position:relative;overflow:hidden;padding:64px 0 130px;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;align-items:center;isolation:isolate;background:var(--bg)}
 .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
 .b1{width:420px;height:420px;background:var(--pink);left:-120px;top:10%}
 .b2{width:460px;height:460px;background:var(--violet);right:-100px;top:-60px;animation-delay:-5s}
@@ -47,7 +48,7 @@ nav a:hover:after{width:100%}
 @keyframes drift{to{transform:translate(70px,-50px) scale(1.25)}}
 #bolt{position:absolute;inset:0;width:100%;height:100%;z-index:-1;mix-blend-mode:screen}
 #embers{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;width:100%;z-index:1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center;width:100%;z-index:1}
 .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;font-weight:600;font-size:14px;padding:7px 16px 7px 12px;margin-bottom:22px;backdrop-filter:blur(6px)}
 .tag i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 var(--lime);animation:ping 1.8s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
@@ -92,7 +93,7 @@ h2{font-size:clamp(36px,5.2vw,64px);margin-bottom:14px}
 .light .lead{color:#5e5a6b}.light .eyebrow{color:var(--fire)}
 /* numbers */
 .nums{padding:120px 0 70px;background:var(--bg2)}
-.ngrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .nc{padding:8px 4px}
 .num{font:800 clamp(52px,7vw,96px) 'Bricolage Grotesque';line-height:1;letter-spacing:-.04em}
 .nc:nth-child(1) .num{color:var(--lime)}.nc:nth-child(2) .num{color:var(--pink)}.nc:nth-child(3) .num{color:var(--sun)}.nc:nth-child(4) .num{color:var(--violet)}
@@ -100,7 +101,7 @@ h2{font-size:clamp(36px,5.2vw,64px);margin-bottom:14px}
 .nc small{color:var(--mut);font-size:13px}
 /* plans */
 .plans{background:radial-gradient(900px 500px at 50% 0,rgba(138,99,255,.25),transparent 70%),var(--bg)}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
 .card{position:relative;border-radius:26px;padding:34px 28px;background:var(--bg2);border:1px solid rgba(255,255,255,.1);transition:transform .15s,box-shadow .3s;transform-style:preserve-3d;overflow:hidden}
 .card:before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--cx,50%) var(--cy,0%),var(--gl,rgba(200,255,62,.22)),transparent 60%);opacity:0;transition:opacity .3s}
 .card:hover:before{opacity:1}
@@ -138,8 +139,8 @@ td.q{background:repeating-linear-gradient(135deg,#f3ffd0 0 12px,#eaffaa 12px 24p
 .sat span.l{background:var(--lime);color:#111}
 /* facilities */
 .fac{background:linear-gradient(180deg,var(--bg),#160f24)}
-.fgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .tile{position:relative;min-height:320px;border-radius:24px;overflow:hidden;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
 .tile:hover img{transform:scale(1.1)}
@@ -154,14 +155,14 @@ td.q{background:repeating-linear-gradient(135deg,#f3ffd0 0 12px,#eaffaa 12px 24p
 .plate{position:absolute;right:-110px;top:20px;width:380px;opacity:.12;animation:spin 36s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* ladies */
-.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:50px;align-items:center}
 .split .photo{aspect-ratio:4/5;box-shadow:14px 14px 0 var(--pink),0 0 0 1px rgba(0,0,0,.05)}
 .split .photo img{animation:none}
 .bul{list-style:none;margin:18px 0 28px}
 .bul li{padding:12px 0 12px 34px;position:relative;font-weight:600;border-bottom:1px solid #e3dcd0}
 .bul li:before{content:"";position:absolute;left:0;top:16px;width:20px;height:20px;border-radius:50%;background:conic-gradient(var(--fire),var(--pink),var(--violet),var(--fire));animation:spin 6s linear infinite}
 /* trainers */
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .tr{border-radius:26px;overflow:hidden;background:var(--bg2);text-align:center;padding-bottom:24px;transition:transform .25s}
 .tr:hover{transform:translateY(-8px)}
 .av{height:200px;display:grid;place-items:end center;margin-bottom:16px;position:relative;overflow:hidden}
@@ -172,7 +173,7 @@ td.q{background:repeating-linear-gradient(135deg,#f3ffd0 0 12px,#eaffaa 12px 24p
 .tr p{color:var(--mut);padding:4px 20px}
 .tr small{color:var(--lime);font-weight:700}
 /* results */
-.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .res{background:#fff;border-radius:26px;padding:28px;box-shadow:0 20px 50px -24px rgba(21,18,28,.3)}
 .res .num{font-size:70px}
 .res:nth-child(1) .num{color:#5b3df0}.res:nth-child(2) .num{color:#e8256a}.res:nth-child(3) .num{color:#e8890c}
@@ -185,7 +186,7 @@ td.q{background:repeating-linear-gradient(135deg,#f3ffd0 0 12px,#eaffaa 12px 24p
 .join{background:radial-gradient(700px 400px at 90% 100%,rgba(255,61,129,.25),transparent 70%),var(--bg)}
 #bolt2{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.85;mix-blend-mode:screen;pointer-events:none}
 .join .wrap{z-index:1}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 form{background:rgba(21,21,29,.85);backdrop-filter:blur(10px);border-radius:26px;padding:30px;display:grid;gap:20px;border:1px solid rgba(255,255,255,.12)}
 label,legend{font-weight:700;font-size:15px;color:#e6e4f2}
 input[type=text],input[type=tel]{width:100%;min-height:50px;margin-top:6px;padding:0 16px;font:600 17px Manrope;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px}
@@ -202,7 +203,7 @@ fieldset{border:0}
 .out small{color:#6b6778}
 .out .btn{align-self:flex-start}
 /* visit */
-.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
 .map{min-height:320px;border-radius:26px;background:linear-gradient(135deg,#e9e3f7,#ffe6d6);display:grid;place-items:center;font:800 26px 'Bricolage Grotesque';color:#8a839c;position:relative;overflow:hidden}
 .map:before{content:"";position:absolute;width:28px;height:28px;background:var(--pink);border-radius:50% 50% 50% 0;transform:rotate(-45deg) translate(0,-46px);animation:bob 2.4s ease-in-out infinite;box-shadow:0 0 0 6px rgba(255,61,129,.25)}
 .info p{margin-bottom:14px;font-size:18px}
@@ -225,18 +226,20 @@ footer p{max-width:620px;margin:0 auto;border:1px dashed #3a3a4a;padding:12px;bo
 @media (max-width:900px){
  nav{display:none}.bar .btn{display:none}.tools{margin-left:auto}
  .hero{padding:40px 0 120px;min-height:0}
- .hero .wrap,.pgrid,.tgrid,.rgrid,.fgrid,.split,.form,.vgrid{grid-template-columns:1fr}
- .ngrid{grid-template-columns:1fr 1fr}
+ .hero .wrap,.pgrid,.tgrid,.rgrid,.fgrid,.split,.form,.vgrid{grid-template-columns:minmax(0,1fr)}
+ .ngrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .card.c-b,.js .card.c-b.rv.in{transform:none}
  section{padding:70px 0}
  .c1{left:8px}.c2{right:8px}
  .split .photo{max-width:340px}
  .plate{width:220px;right:-70px}
- .mob{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:8px;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(11,11,16,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.12)}
+ .mob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px;padding:8px;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(11,11,16,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.12)}
  .mob a{min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;border-radius:99px;background:rgba(255,255,255,.1)}
  .mob a:last-child{background:var(--lime);color:#111}
 }
-@media (max-width:420px){.tiles{grid-template-columns:1fr}.cta .btn{flex:1 1 100%}}
+@media (max-width:420px){.tiles{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 100%}}
+h1,h2,h3{overflow-wrap:break-word;min-width:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -270,21 +273,12 @@ footer p{max-width:620px;margin:0 auto;border:1px dashed #3a3a4a;padding:12px;bo
   </div>
   <div class="pw" id="pw">
    <div class="photo" id="ph3"><img src="https://prabeshpuri51-cloud.github.io/web-demos/gym-assets/hero-gym-floor.jpg" alt="AI-generated placeholder image of a busy gym floor with free weights" width="1376" height="768"><span class="cap">Sample image</span></div>
-   <div class="chipf c1"><b>400+</b><span data-i="members">Members</span></div>
-   <div class="chipf c2"><b>6</b><span data-i="trainers">Trainers</span></div>
    <div class="chipf c3"><b>6–9</b><span data-i="open">Open</span></div>
   </div>
  </div>
 </section>
 
 <div class="mq a" aria-hidden="true"><div id="mq"></div></div>
-
-<div class="nums"><div class="wrap"><div class="ngrid">
- <div class="nc"><div class="num" data-count="400" data-suf="+">400+</div><p data-i="members">Members</p><small>sample</small></div>
- <div class="nc"><div class="num" data-count="6">6</div><p data-i="trainers">Trainers</p><small>sample</small></div>
- <div class="nc"><div class="num" data-count="5">5</div><p data-i="years">Years</p><small>sample</small></div>
- <div class="nc"><div class="num" style="font-size:clamp(34px,4.6vw,60px);padding-top:.2em">6 AM – 9 PM</div><p data-i="open">Open</p><small>sample</small></div>
-</div></div></div>
 
 <section class="plans spot" id="plans"><div class="wrap">
  <div class="eyebrow" data-i="nPlans">Plans</div>
@@ -293,7 +287,7 @@ footer p{max-width:620px;margin:0 auto;border:1px dashed #3a3a4a;padding:12px;bo
  <div class="pgrid">
   <div class="card c-a rv"><h3 data-i="monthly">Monthly</h3><div class="price">Rs 2,500<small> /mo</small></div>
    <ul><li data-i="f1">All machines and free weights</li><li data-i="f2">Trainer guidance</li><li data-i="f3">Locker</li></ul><a class="btn" href="#join" data-i="joinNow">Join now</a></div>
-  <div class="card c-b rv"><span class="badge" data-i="most">Most chosen</span><h3 data-i="quarterly">Quarterly</h3><div class="price">Rs 6,500<small> /3 mo</small></div>
+  <div class="card c-b rv"><h3 data-i="quarterly">Quarterly</h3><div class="price">Rs 6,500<small> /3 mo</small></div>
    <ul><li data-i="f1">All machines and free weights</li><li data-i="f2">Trainer guidance</li><li data-i="f3">Locker</li></ul><a class="btn" href="#join" data-i="joinNow">Join now</a></div>
   <div class="card c-c rv"><h3 data-i="yearly">Yearly</h3><div class="price">Rs 22,000<small> /yr</small></div>
    <ul><li data-i="f1">All machines and free weights</li><li data-i="f2">Trainer guidance</li><li data-i="f3">Locker</li></ul><a class="btn" href="#join" data-i="joinNow">Join now</a></div>
@@ -347,17 +341,6 @@ footer p{max-width:620px;margin:0 auto;border:1px dashed #3a3a4a;padding:12px;bo
  <div class="tgrid" id="tg"></div>
 </div></section>
 
-<section class="light"><div class="wrap">
- <div class="eyebrow" data-i="results">Member results</div>
- <h2 class="rv" data-i="resH">Numbers do not lie</h2>
- <p class="lead" data-i="resL">Sample results. Real member results go here, with permission.</p>
- <div class="rgrid">
-  <div class="res rv"><div class="num" data-count="12" data-pre="-">-12</div><p data-i="r1">kg in 4 months (sample)</p><div class="track"><i data-w="70"></i></div></div>
-  <div class="res rv"><div class="num" data-count="30" data-pre="+">+30</div><p data-i="r2">kg on the deadlift in 6 months (sample)</p><div class="track"><i data-w="85"></i></div></div>
-  <div class="res rv"><div class="num" data-count="5" data-pre="">5</div><p data-i="r3">km first run, from zero (sample)</p><div class="track"><i data-w="55"></i></div></div>
- </div>
-</div></section>
-
 <section class="join" id="join"><canvas id="bolt2" aria-hidden="true"></canvas><div class="wrap">
  <div class="eyebrow" data-i="nJoin">Join</div>
  <h2 class="rv" data-i="joinH">Claim your free day</h2>
@@ -401,7 +384,7 @@ footer p{max-width:620px;margin:0 auto;border:1px dashed #3a3a4a;padding:12px;bo
  <p data-i="disc">FORGE Fitness is a placeholder brand for a demo. No real gym, trainers, prices or results.</p>
 </div></footer>
 
-<div class="mob"><a href="tel:+97798XXXXXXXX" data-i="call">Call</a><a href="https://wa.me/97798XXXXXXXX">WhatsApp</a><a href="#join" data-i="join">Join</a></div>
+<div class="mob"><a href="#top" data-sample="1" data-i="call">Call</a><a href="#top" data-sample="1">WhatsApp</a><a href="#join" data-i="join">Join</a></div>
 
 <script>
 document.documentElement.classList.add('js');
@@ -436,7 +419,7 @@ const out=document.getElementById('out');
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const L=MEAL[lang],f=e.target;
  const nm=f.nm.value.trim()||'—',ph=f.ph.value.trim()||'—',g=L.goals[+f.g.value],t=L.times[+f.t.value];
  const msg=`${L.hi}\n${L.n}: ${nm}\n${L.p}: ${ph}\n${L.g}: ${g}\n${L.t}: ${t}`;
- out.innerHTML='';const pre=document.createElement('pre');pre.textContent=msg;const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.textContent=L.open;a.href='https://wa.me/97798XXXXXXXX?text='+encodeURIComponent(msg);const s=document.createElement('small');s.textContent=L.ph;out.append(pre,a,s)});
+ out.innerHTML='';const pre=document.createElement('pre');pre.textContent=msg;const a=document.createElement('a');a.className='btn';a.setAttribute('data-sample','1');a.textContent=L.open;a.href='#top';const s=document.createElement('small');s.textContent=L.ph;out.append(pre,a,s)});
 /* motion is ON by default (demo); pause button stops it */
 let PAUSED=false;
 document.getElementById('pz').onclick=e=>{PAUSED=!PAUSED;document.body.classList.toggle('pausedm',PAUSED);e.currentTarget.textContent=PAUSED?'▶':'⏸';e.currentTarget.setAttribute('aria-pressed',PAUSED)};
@@ -495,6 +478,30 @@ bolt('bolt2',()=>innerWidth>900?.9:.95,t=>280+Math.sin(t*.4)*40,()=>.9);
  fit();addEventListener('resize',fit);let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c.parentElement);
  (function loop(){if(vis&&!PAUSED){x.clearRect(0,0,w,h);for(const p of P){p.y-=p.v;p.d+=.02;p.x+=Math.sin(p.d)*.5;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}
   x.beginPath();x.fillStyle=`rgba(${p.c},${Math.min(1,p.y/h+.25)})`;x.shadowColor=`rgb(${p.c})`;x.shadowBlur=10;x.arc(p.x,p.y,p.r,0,7);x.fill()}}requestAnimationFrame(loop)})();
+})();
+
+/* visitors who ask for less motion start paused; the button can start it */
+if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!PAUSED)document.getElementById('pz').click();
+/* Sample page: contact buttons never dial or open WhatsApp; they show this notice instead */
+(function () {
+  var box = document.createElement("div");
+  box.id = "sample-note"; box.setAttribute("role", "status");
+  box.style.cssText = "display:none;position:fixed;left:12px;right:12px;bottom:88px;z-index:999;max-width:460px;margin:0 auto;background:#fff;color:#1d1a1c;border:2px solid #1d1a1c;border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.5;text-align:left";
+  var p = document.createElement("p"); p.style.margin = "0 0 6px"; p.style.color = "#1d1a1c";
+  var b = document.createElement("button"); b.type = "button";
+  b.style.cssText = "background:none;border:0;padding:10px 0;min-height:44px;min-width:44px;font:inherit;font-weight:700;color:#1d1a1c;text-decoration:underline;cursor:pointer;text-align:left";
+  box.appendChild(p); box.appendChild(b); document.body.appendChild(box);
+  window.sampleNote = function (msg) {
+    var ne = document.documentElement.lang === "ne" || (function () { try { return localStorage.getItem("mangal-lang") === "ne" && !!document.getElementById("petals"); } catch (e) { return false; } })();
+    b.textContent = ne ? "बन्द गर्नुहोस्" : "Close";
+    p.textContent = (ne ? "नमुना पेज: यो बटन बन्द छ, केही पनि पठाइँदैन। वास्तविक साइटमा यसले तपाईंको आफ्नै नम्बरमा जोड्छ।" : "Sample page: this button is switched off and nothing is sent. On a real site it reaches your own number.") + (msg ? (ne ? " सन्देश: " : " The message would be: ") + msg : "");
+    box.style.display = "block";
+  };
+  b.addEventListener("click", function () { box.style.display = "none"; });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("[data-sample]") : null;
+    if (a) { e.preventDefault(); window.sampleNote(a.getAttribute("data-msg") || ""); }
+  });
 })();
 </script>
 </body>
